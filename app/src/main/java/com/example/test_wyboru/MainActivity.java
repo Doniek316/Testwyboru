@@ -6,6 +6,7 @@ import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -64,8 +65,23 @@ public class MainActivity extends AppCompatActivity {
                                 radioButtonC.isChecked()||
                                 radioButtonD.isChecked()){
                             if (aktualnePytanie<pytanieArrayList.size()-1) {
+                                if(sprawdzOdpowiedz(aktualnePytanie)){
+                                    Toast.makeText(MainActivity.this,
+                                            "Udzielono poprawnej odpowieszi",
+                                            Toast.LENGTH_SHORT).show();
+                                }else{
+                                    Toast.makeText(MainActivity.this,
+                                            "Udzielono blednej odpowdzi",
+                                            Toast.LENGTH_SHORT).show();
+                                }
+
                                 aktualnePytanie++;
                                 wypelnijWidokPytania(aktualnePytanie);
+//                                Toast.makeText(MainActivity.this,
+//                                        ""+radioGroup.getCheckedRadioButtonId()
+//                                                +"\n"+R.id.btnNastepne,
+//                                                Toast.LENGTH_SHORT
+//                                ).show();
                             }
 
                         }
@@ -118,6 +134,27 @@ public class MainActivity extends AppCompatActivity {
         tresc.setText(aktualnePytanie.getTrescPytania());
         for (int i = 0; i <radioButtons.length; i ++){
             radioButtons[i].setText(aktualnePytanie.getOdpowiedzi()[i]);
+        }
+    }
+    private boolean sprawdzOdpowiedz(int ktorePytania){
+        int zaznaczona = -1;
+        if(radioGroup.getCheckedRadioButtonId() == R.id.radioButtonA){
+            zaznaczona = 0;
+        }
+        if(radioGroup.getCheckedRadioButtonId() == R.id.radioButtonB){
+            zaznaczona = 1;
+        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonC) {
+            zaznaczona = 2;
+        } else if (radioGroup.getCheckedRadioButtonId() == R.id.radioButtonD) {
+            zaznaczona = 3;
+        }
+        if (zaznaczona == pytanieArrayList.get(aktualnePytanie).getPoprawnaOdpowiedz()){
+            pytanieArrayList.get(aktualnePytanie).setCzyPoprawnieOdpowiedziano(true);
+            return true;
+        }
+        else {
+            pytanieArrayList.get(aktualnePytanie).setCzyPoprawnieOdpowiedziano(false);
+            return false;
         }
     }
 }

@@ -34,4 +34,8 @@ public class Pytanie {
     public boolean isCzyPoprawnieOdpowiedziano() {
         return czyPoprawnieOdpowiedziano;
     }
+
+    public void setCzyPoprawnieOdpowiedziano(boolean czyPoprawnieOdpowiedziano) {
+        this.czyPoprawnieOdpowiedziano = czyPoprawnieOdpowiedziano;
+    }
 }
